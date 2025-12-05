@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --parchment-1: #f4f1e8;
+  --parchment-2: #ebe5d6;
+  --parchment-3: #ddd5c0;
+  --parchment-4: #cfc7ab;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fff;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Estilos globales de layout */
+.app {
+  min-height: 100vh;
+  position: relative;
+}
+
+.imagen-fondo {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: url(/fondo.png);
+  background-size: cover;
+  z-index: -1;
+  filter: blur(2px) grayscale(0.3) brightness(0.8);
+}
+
+.overlay-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Estilos del header global */
+.header {
+  background-color: #eeee97;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logoPokemart {
+  height: 80px;
+  width: auto;
+  margin-left: 2px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.logoPokemart:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+.buttons-container { 
+  display: flex;
+  gap: 20px;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Estilos de botones globales */
+.btn-Login, 
+.btn-Register, 
+.btn-Inventario, 
+.btn-Carrito {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  border: 4px outset #5ba0f2;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 
+    0 3px 0 #1a5490,
+    0 6px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -1px 0 rgba(0,0,0,0.2);
+  transition: all 0.08s ease;
+}
+
+.btn-Login {
+  background: linear-gradient(145deg, #4a90e2, #2171b5, #1a5490);
+}
+
+.btn-Register {
+  background: linear-gradient(145deg, #8e44ad, #7d3c98, #6c3483);
+  border-color: #a569bd;
+}
+
+.btn-Inventario {
+  background: linear-gradient(145deg, #4a90e2, #2171b5, #1a5490);
+}
+
+.btn-Carrito {
+  background: linear-gradient(145deg, #e24a4a, #b52121, #901a1a);
+  border-color: #f25b5b;
+}
+
+.btn-Login:hover,
+.btn-Register:hover,
+.btn-Inventario:hover,
+.btn-Carrito:hover {
+  transform: translateY(1px);
+  box-shadow: 
+    0 2px 0 #ff0101,
+    0 4px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.btn-Login:hover {
+  background: linear-gradient(145deg, #5ba0f2, #4a90e2, #2171b5);
+}
+
+.btn-Register:hover {
+  background: linear-gradient(145deg, #a569bd, #8e44ad, #7d3c98);
+}
+
+.btn-Inventario:hover {
+  background: linear-gradient(145deg, #5ba0f2, #4a90e2, #2171b5);
+}
+
+.btn-Carrito:hover {
+  background: linear-gradient(145deg, #f25b5b, #e24a4a, #b52121);
+}
+
+.btn-Login:active,
+.btn-Register:active,
+.btn-Inventario:active,
+.btn-Carrito:active {
+  transform: translateY(3px);
+  box-shadow: 
+    0 1px 0 #134072,
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Panel estilo pergamino */
+.panel {
+  width: min(900px, 90vw);
+  margin: 7rem auto;
+  padding: 2rem;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(45deg, rgba(0,0,0,.025) 0 2px, rgba(255,255,255,.02) 2px 4px),
+    radial-gradient(120% 90% at 50% -10%, rgba(0,0,0,.18), rgba(0,0,0,0) 40%),
+    radial-gradient(120% 90% at 50% 110%, rgba(0,0,0,.18), rgba(0,0,0,0) 40%),
+    radial-gradient(140% 100% at 40% 0%, var(--parchment-1), var(--parchment-2) 55%, var(--parchment-3) 78%, var(--parchment-4) 100%);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.panel h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: #2b1d0d;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.panel p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #5a4a3a;
+  text-align: center;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* Estilos del header - user money */
+.user-money {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 5px;
+  box-shadow: 
+    0 6px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -1px 0 rgba(0,0,0,0.2);
+  transition: all 0.08s ease;
+  background: linear-gradient(145deg, #57cc3a, #63c04c, #59bb40);
+}
+
+.money-label {
+  font-size: 0.8rem;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.money-amount {
+  font-size: 1.2rem;
+  color: gold;
+  font-weight: bold;
+  text-shadow: 2px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn-Logout {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  border: 4px outset #5ba0f2;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 
+    0 3px 0 #8f0b0bd2,
+    0 6px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -1px 0 rgba(0,0,0,0.2);
+  transition: all 0.08s ease;
+}
+
+.btn-Logout {
+  background: linear-gradient(145deg, #e24a4a, #b52121, #901a1a);
+  border-color: #f25b5b;
+}
+
+.btn-Logout:hover {
+  transform: translateY(1px);
+  box-shadow: 
+    0 2px 0 #ff0101,
+    0 4px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.cart-badge {
+  background: #e74c3c;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  margin-left: 5px;
+  font-weight: bold;
+}

@@ -1,0 +1,172 @@
+.inventory-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.inventory-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.inventory-count {
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.inventory-empty-container {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.inventory-empty {
+  font-size: 1.3rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.inventory-tip {
+  color: #27ae60;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Grid de cartas */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.inventory-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inventory-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.inventory-card-image {
+  position: relative;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 280px;
+  cursor: pointer;
+}
+
+.inventory-card-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.quantity-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e74c3c;
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.inventory-card-info {
+  padding: 1rem;
+  text-align: center;
+}
+
+.inventory-card-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+.inventory-card-set {
+  color: #666;
+  font-size: 0.85rem;
+  margin: 0.25rem 0;
+  font-style: italic;
+}
+
+.inventory-card-price {
+  color: #27ae60;
+  font-weight: bold;
+  font-size: 1rem;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Visor de carta con zoom */
+.zoom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: pointer;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.zoomed-card {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  cursor: move;
+  transition: transform 0.1s ease;
+  animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  
+  .inventory-card-image {
+    height: 220px;
+  }
+  
+  .inventory-card-name {
+    font-size: 8px;
+  }
+
+  .zoomed-card {
+    max-width: 95vw;
+    max-height: 95vh;
+  }
+}
